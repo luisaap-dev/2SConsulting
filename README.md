@@ -174,6 +174,7 @@ next.config.ts                  # Cabeceras de seguridad HTTP
 **Principios del código:**
 - **Server Components por defecto.** Solo cuatro componentes se ejecutan en el navegador: cabecera, pestañas, formulario y animación de aparición.
 - **El contenido está separado de la presentación.** Todo el texto vive en `content.ts`, así que se puede conectar a un CMS sin tocar los componentes.
+- **Navegación de una sola página sin `#` en la URL.** [`SmoothScroll.tsx`](src/components/SmoothScroll.tsx) intercepta los enlaces internos, desplaza la página con suavidad (o sin animación si el usuario lo prefiere) y lleva el foco a la sección. La URL se queda limpia. Los enlaces conservan `href="#seccion"`, así que siguen funcionando sin JavaScript.
 - **Sin librerías innecesarias.** Las animaciones usan IntersectionObserver y CSS; no hay librerías de UI ni de animación.
 
 ## Puesta en marcha

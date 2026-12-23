@@ -61,6 +61,11 @@ body {
   @apply bg-white text-ink-900 antialiased;
 }
 
+/* Foco programático de la navegación interna: sin contorno visual en secciones */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
 ::selection {
   @apply bg-mint-300 text-ink-950;
 }

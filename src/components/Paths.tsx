@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, ArrowUpRight, Building2, Lightbulb } from "lucide-react";
 import { paths } from "@/lib/content";
 import { SectionHeading } from "./SectionHeading";
+import { SECTION_EVENT } from "./SmoothScroll";
 
 type PathId = (typeof paths)[number]["id"];
 const icons = { transformar: Building2, crear: Lightbulb } as const;
@@ -12,15 +13,14 @@ export function Paths() {
   const [active, setActive] = useState<PathId>("transformar");
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  // Los enlaces del hero (#transformar / #crear) abren directamente la pestaña correcta
+  // Los enlaces del hero ("transformar" / "crear") abren directamente la pestaña correcta
   useEffect(() => {
-    const sync = () => {
-      const hash = window.location.hash.replace("#", "");
-      if (paths.some((p) => p.id === hash)) setActive(hash as PathId);
+    const onNavigate = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail;
+      if (paths.some((p) => p.id === id)) setActive(id as PathId);
     };
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener(SECTION_EVENT, onNavigate);
+    return () => window.removeEventListener(SECTION_EVENT, onNavigate);
   }, []);
 
   // Patrón WAI-ARIA de pestañas: flechas, Inicio y Fin mueven el foco y activan la pestaña

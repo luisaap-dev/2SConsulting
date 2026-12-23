@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { Method } from "@/components/Method";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Paths } from "@/components/Paths";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Solutions } from "@/components/Solutions";
 import { Team } from "@/components/Team";
 import { Testimonials } from "@/components/Testimonials";
@@ -28,6 +29,7 @@ export default function Home() {
       <Footer />
       <MobileCTA />
       <JsonLd />
+      <SmoothScroll />
     </>
   );
 }
