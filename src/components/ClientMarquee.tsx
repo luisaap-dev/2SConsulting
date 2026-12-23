@@ -15,7 +15,7 @@ export function ClientMarquee() {
             <li
               key={`${name}-${i}`}
               aria-hidden={i >= clients.length}
-              className="text-lg font-bold whitespace-nowrap text-ink-400 transition hover:text-ink-900"
+              className="text-lg font-bold whitespace-nowrap text-ink-500 transition hover:text-ink-900"
             >
               {name}
             </li>

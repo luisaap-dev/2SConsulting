@@ -19,8 +19,12 @@ export function Header() {
   // Bloquea el scroll del body con el menú móvil abierto
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -85,6 +89,7 @@ export function Header() {
       {/* Menú móvil */}
       <div
         id="menu-movil"
+        inert={!open}
         className={`fixed inset-x-0 top-16 bottom-0 bg-ink-950 px-5 pt-6 pb-10 transition-opacity duration-300 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}

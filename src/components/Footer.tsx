@@ -73,7 +73,7 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <p className="px-5 pb-6 text-center text-[11px] text-white/35">
+        <p className="px-5 pb-6 text-center text-xs text-white/55">
           Concepto de rediseño no oficial creado como propuesta por Luis Ares
         </p>
       </div>

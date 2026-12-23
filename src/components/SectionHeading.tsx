@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
 type SectionHeadingProps = {
+  id?: string;
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -10,6 +11,7 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   intro,
@@ -29,6 +31,7 @@ export function SectionHeading({
         {eyebrow}
       </p>
       <h2
+        id={id}
         className={`mt-3 text-3xl font-bold tracking-tight text-balance sm:text-4xl ${
           light ? "text-white" : "text-ink-950"
         }`}

@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { JsonLd } from "@/components/JsonLd";
 import { Method } from "@/components/Method";
 import { MobileCTA } from "@/components/MobileCTA";
 import { Paths } from "@/components/Paths";
@@ -14,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main id="contenido">
         <Hero />
         <ClientMarquee />
         <Paths />
@@ -26,6 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCTA />
+      <JsonLd />
     </>
   );
 }

@@ -20,7 +20,7 @@ export function Testimonials() {
             <p className="text-5xl font-extrabold tracking-tight text-mint-700">80%</p>
             <p className="max-w-[13rem] text-sm text-ink-500">
               de nuestros clientes nos recomendaría a otras empresas{" "}
-              <span className="block text-xs text-ink-400">Encuesta de satisfacción 2020 · NPS 75</span>
+              <span className="block text-xs text-ink-500">Encuesta de satisfacción 2020 · NPS 75</span>
             </p>
           </Reveal>
         </div>

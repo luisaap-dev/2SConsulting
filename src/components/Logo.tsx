@@ -32,7 +32,6 @@ export function Logo({ tone = "dark", className = "" }: LogoProps) {
           Creactive Thinking
         </span>
       </span>
-      <span className="sr-only">2S Consulting</span>
     </span>
   );
 }
