@@ -9,8 +9,9 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ed3ae?logo=lighthouse&logoColor=white)](#resultados)
 [![npm audit](https://img.shields.io/badge/npm_audit-0_vulnerabilidades-2ed3ae)](#seguridad-web-owasp)
+[![Demo en Vercel](https://img.shields.io/badge/Demo-2--s--consulting.vercel.app-000000?logo=vercel&logoColor=white)](https://2-s-consulting.vercel.app/)
 
-[Demo](#) · [Resultados](#resultados) · [Seguridad](#seguridad-web-owasp) · [SEO y accesibilidad](#seo-técnico-y-accesibilidad) · [Puesta en marcha](#puesta-en-marcha)
+**[Ver la demo en vivo](https://2-s-consulting.vercel.app/)** · [Resultados](#resultados) · [Seguridad](#seguridad-web-owasp) · [SEO y accesibilidad](#seo-técnico-y-accesibilidad) · [Puesta en marcha](#puesta-en-marcha)
 
 <br>
 
@@ -193,6 +194,8 @@ npm run lint     # ESLint
 |---|---|---|
 | `SITE_URL` | URL pública para el canonical, Open Graph y el sitemap | En Vercel, `VERCEL_PROJECT_PRODUCTION_URL`; en local, `http://localhost:3000` |
 | `SITE_INDEXABLE` | Permite la indexación en buscadores | `false` |
+
+**Demo en producción:** [2-s-consulting.vercel.app](https://2-s-consulting.vercel.app/)
 
 **Despliegue:** importa el repositorio en [vercel.com/new](https://vercel.com/new). No necesita configuración adicional.
 
