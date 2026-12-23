@@ -24,7 +24,7 @@
 </div>
 
 > [!NOTE]
-> **Proyecto no oficial.** Es una propuesta de rediseño de [2sconsulting.es](https://www.2sconsulting.es/) creada por **Luis Ares** como ejercicio profesional. No está afiliada a 2S Consulting ni sustituye a su web.
+> **Propuesta no oficial.** Concepto de rediseño de [2sconsulting.es](https://www.2sconsulting.es/) elaborado por **Luis Ares** como propuesta para 2S Consulting. Respeta su identidad, su contenido y su metodología, y no está afiliado a la empresa.
 > Los servicios, la metodología, los testimonios y los datos de contacto proceden de la web real.
 
 ---
@@ -32,7 +32,7 @@
 ## Índice
 
 1. [Lo más destacado](#lo-más-destacado)
-2. [Del análisis al diseño](#del-análisis-al-diseño)
+2. [De la esencia de 2S a la propuesta](#de-la-esencia-de-2s-a-la-propuesta)
 3. [Resultados](#resultados)
 4. [Seguridad web (OWASP)](#seguridad-web-owasp)
 5. [SEO técnico y accesibilidad](#seo-técnico-y-accesibilidad)
@@ -45,25 +45,25 @@
 
 ## Lo más destacado
 
-- **Diseño orientado a conversión.** Una propuesta de valor clara en la portada, un selector de camino que segmenta al visitante, prueba social con datos reales y un formulario de 4 campos en lugar del actual con CAPTCHA.
+- **Diseño orientado a conversión.** Una propuesta de valor clara en la portada, un selector de camino que segmenta al visitante, prueba social con datos reales y un formulario de contacto más ágil.
 - **Lighthouse de 98 a 100 en todas las categorías**, con CLS 0 y LCP de 1,0 s en móvil.
 - **Seguridad cuidada desde el principio:** cabeceras HTTP completas (CSP, HSTS…), validación y saneado de datos, protección anti-bots y 0 vulnerabilidades en las dependencias.
-- **SEO técnico responsable:** metadatos completos y datos estructurados de schema.org, con `noindex` por defecto para no competir con la web oficial.
+- **SEO técnico responsable:** metadatos completos y datos estructurados de schema.org, con `noindex` por defecto para proteger el posicionamiento de la web oficial.
 - **Accesibilidad WCAG AA:** jerarquía de títulos correcta, navegación por teclado, componentes con patrones WAI-ARIA y respeto de `prefers-reduced-motion`.
 
-## Del análisis al diseño
+## De la esencia de 2S a la propuesta
 
-Antes de diseñar se auditó la web actual: contenido, CSS corporativo, experiencia de usuario y conversión. Cada decisión responde a un problema detectado.
+La propuesta parte de lo mucho que 2S Consulting ya hace bien: una identidad reconocible, un tono cercano, una metodología propia y clientes que la recomiendan. El objetivo es **potenciar ese valor** y facilitar que cada visitante dé el siguiente paso.
 
-| Problema en la web actual | Decisión de diseño |
+| Punto de partida | Cómo lo potencia la propuesta |
 |---|---|
-| Portada sin propuesta de valor ("Tenemos la clave para tu éxito") | Titular con qué hacen, para quién y dónde, más una llamada a la acción principal y el teléfono visibles |
-| El visitante no sabe por dónde empezar | Selector "¿Por dónde empezamos?" con los dos caminos reales (transformar la empresa / crear un proyecto) |
-| Prueba social al final de la página y cifras sin contexto ("100") | Barra con datos reales (desde 2005, +40 clientes, NPS 75) y testimonios destacados |
-| Metodología Creactive Thinking abstracta | Los 3 niveles de madurez presentados como autodiagnóstico, con una llamada a la acción |
-| Formulario largo con CAPTCHA visible | 4 campos visibles, un desplegable para clasificar la consulta y protección anti-bots invisible |
-| En móvil no se puede contactar con un toque | Barra fija con Llamar, WhatsApp y Escribir |
-| Estética anticuada (Bootstrap, aviso para IE8, `user-scalable=0`) | La identidad se conserva (turquesa `#2ed3ae`, Libre Franklin, símbolo del logo) con un lenguaje visual actual |
+| El lema "Tenemos la clave para tu éxito" | Se mantiene la idea de *la clave* y se completa con qué hace 2S, para quién y dónde, junto a una llamada a la acción y el teléfono |
+| Dos caminos bien definidos: transformar una empresa o crear un proyecto desde cero | Se llevan a la portada con un selector "¿Por dónde empezamos?", para que cada visitante encuentre el suyo desde el primer momento |
+| Clientes satisfechos: NPS 75, más de 40 empresas y testimonios reales | Esos datos ganan protagonismo justo después de la portada |
+| Una metodología propia, Creactive Thinking | Sus tres niveles de madurez se presentan como un autodiagnóstico que invita a conversar |
+| Un formulario de contacto completo | Versión más ágil de 4 campos, con protección anti-bots invisible |
+| La cercanía del teléfono y WhatsApp | En móvil quedan siempre a un toque, en una barra fija |
+| Una identidad visual propia: turquesa `#2ed3ae`, Libre Franklin y el símbolo del logo | Se respeta y se lleva a un lenguaje visual contemporáneo |
 
 <details>
 <summary><strong>Ver más capturas</strong></summary>
@@ -143,7 +143,7 @@ En una landing sin contenido de usuarios ni scripts de terceros, el riesgo es ba
 
 ### Protección del SEO de la web oficial
 
-El concepto **no debe competir** en Google con https://www.2sconsulting.es/. Por defecto se aplican estas medidas:
+Este concepto está pensado para presentarse, no para posicionar. Para proteger el posicionamiento de https://www.2sconsulting.es/, por defecto se mantiene fuera de los buscadores:
 
 | Medida | Por qué |
 |---|---|
@@ -207,6 +207,8 @@ npm run lint     # ESLint
 ## Autor
 
 **Luis Ares**: desarrollo frontend, UI/UX y CRO
+
+Gracias por dedicar tiempo a esta propuesta. Me encantaría comentarla con el equipo de 2S Consulting.
 
 [www.luisaap.es](https://www.luisaap.es) · GitHub [@luisaap-dev](https://github.com/luisaap-dev)
 
