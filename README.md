@@ -1,153 +1,214 @@
-# 2S Consulting · Concepto de rediseño de la Home
+<div align="center">
 
-> **Concepto no oficial.** Propuesta de rediseño de la página de inicio de [2sconsulting.es](https://www.2sconsulting.es/), creada por **Luis Ares** como ejercicio de UI/UX, conversión (CRO), seguridad y SEO técnico. No está afiliada a 2S Consulting ni la sustituye.
+# 2S Consulting · Rediseño de la Home
 
-**Demo:** _pendiente de publicar en Vercel_
+**Concepto de rediseño UI/UX, CRO, seguridad web y SEO técnico, construido con Next.js**
 
-Todo el contenido (servicios, metodología Creactive Thinking, testimonios, sedes y datos de contacto) procede de la web actual de 2S Consulting. Se ha reorganizado para que sea más claro y convierta mejor, sin inventar servicios.
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ed3ae?logo=lighthouse&logoColor=white)](#resultados)
+[![npm audit](https://img.shields.io/badge/npm_audit-0_vulnerabilidades-2ed3ae)](#seguridad-web-owasp)
+
+[Demo](#) · [Resultados](#resultados) · [Seguridad](#seguridad-web-owasp) · [SEO y accesibilidad](#seo-técnico-y-accesibilidad) · [Puesta en marcha](#puesta-en-marcha)
+
+<br>
+
+<table>
+  <tr>
+    <td width="72%"><img src="docs/preview-desktop.jpg" alt="Portada del rediseño en escritorio: titular, llamadas a la acción y selector de camino"></td>
+    <td width="28%"><img src="docs/preview-mobile.jpg" alt="Portada del rediseño en móvil con la barra fija de contacto"></td>
+  </tr>
+</table>
+
+</div>
+
+> [!NOTE]
+> **Proyecto no oficial.** Es una propuesta de rediseño de [2sconsulting.es](https://www.2sconsulting.es/) creada por **Luis Ares** como ejercicio profesional. No está afiliada a 2S Consulting ni sustituye a su web.
+> Los servicios, la metodología, los testimonios y los datos de contacto proceden de la web real.
 
 ---
 
-## Stack
+## Índice
 
-| Área | Tecnología |
+1. [Lo más destacado](#lo-más-destacado)
+2. [Del análisis al diseño](#del-análisis-al-diseño)
+3. [Resultados](#resultados)
+4. [Seguridad web (OWASP)](#seguridad-web-owasp)
+5. [SEO técnico y accesibilidad](#seo-técnico-y-accesibilidad)
+6. [Arquitectura](#arquitectura)
+7. [Puesta en marcha](#puesta-en-marcha)
+8. [Hoja de ruta](#hoja-de-ruta)
+9. [Autor](#autor)
+
+---
+
+## Lo más destacado
+
+- **Diseño orientado a conversión.** Una propuesta de valor clara en la portada, un selector de camino que segmenta al visitante, prueba social con datos reales y un formulario de 4 campos en lugar del actual con CAPTCHA.
+- **Lighthouse de 98 a 100 en todas las categorías**, con CLS 0 y LCP de 1,0 s en móvil.
+- **Seguridad cuidada desde el principio:** cabeceras HTTP completas (CSP, HSTS…), validación y saneado de datos, protección anti-bots y 0 vulnerabilidades en las dependencias.
+- **SEO técnico responsable:** metadatos completos y datos estructurados de schema.org, con `noindex` por defecto para no competir con la web oficial.
+- **Accesibilidad WCAG AA:** jerarquía de títulos correcta, navegación por teclado, componentes con patrones WAI-ARIA y respeto de `prefers-reduced-motion`.
+
+## Del análisis al diseño
+
+Antes de diseñar se auditó la web actual: contenido, CSS corporativo, experiencia de usuario y conversión. Cada decisión responde a un problema detectado.
+
+| Problema en la web actual | Decisión de diseño |
 |---|---|
-| Framework | Next.js 16 (App Router), página 100 % estática |
-| Lenguaje | TypeScript (modo estricto) |
-| Estilos | Tailwind CSS v4, con la paleta corporativa modernizada (#2ed3ae + negro) |
-| Iconos | lucide-react |
-| Tipografía | Libre Franklin, autoalojada con `next/font` |
-| Calidad | ESLint (`eslint-config-next`), `tsc --noEmit` y Lighthouse |
+| Portada sin propuesta de valor ("Tenemos la clave para tu éxito") | Titular con qué hacen, para quién y dónde, más una llamada a la acción principal y el teléfono visibles |
+| El visitante no sabe por dónde empezar | Selector "¿Por dónde empezamos?" con los dos caminos reales (transformar la empresa / crear un proyecto) |
+| Prueba social al final de la página y cifras sin contexto ("100") | Barra con datos reales (desde 2005, +40 clientes, NPS 75) y testimonios destacados |
+| Metodología Creactive Thinking abstracta | Los 3 niveles de madurez presentados como autodiagnóstico, con una llamada a la acción |
+| Formulario largo con CAPTCHA visible | 4 campos visibles, un desplegable para clasificar la consulta y protección anti-bots invisible |
+| En móvil no se puede contactar con un toque | Barra fija con Llamar, WhatsApp y Escribir |
+| Estética anticuada (Bootstrap, aviso para IE8, `user-scalable=0`) | La identidad se conserva (turquesa `#2ed3ae`, Libre Franklin, símbolo del logo) con un lenguaje visual actual |
 
-## Resultados (Lighthouse, build de producción)
+<details>
+<summary><strong>Ver más capturas</strong></summary>
+<br>
 
-| | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
-|---|:-:|:-:|:-:|:-:|
-| Móvil | 98 | 100 | 100 | 100\* |
-| Escritorio | 100 | 100 | 100 | 100\* |
+**Dos caminos de entrada: pestañas accesibles con los pasos de cada proceso**
+<img src="docs/section-caminos.jpg" alt="Sección de los dos caminos con las pestañas y los pasos numerados">
 
-En móvil: LCP 1,0 s, CLS 0 y TBT 170 ms. En escritorio: LCP 0,3 s, CLS 0 y TBT 0 ms.
+**Metodología Creactive Thinking: niveles de madurez, ciclo de mejora y claves**
+<img src="docs/section-metodologia.jpg" alt="Sección de metodología con los tres niveles de organización">
 
-\* Con `SITE_INDEXABLE=true`. En modo demo (el modo por defecto), Lighthouse muestra 66 en SEO **a propósito**: la página lleva `noindex` para no competir con la web oficial ([ver más abajo](#protección-del-seo-de-la-web-oficial)).
+**Soluciones: las tres líneas de negocio reales**
+<img src="docs/section-soluciones.jpg" alt="Sección de soluciones con tres tarjetas de servicios">
 
----
+</details>
 
-## Auditoría de ciberseguridad (OWASP)
+## Resultados
 
-Estados: ✅ OK (ya era correcto) · 🔧 Corregido en esta auditoría · ⏳ Pendiente para producción.
+Medidos con Lighthouse sobre el build de producción.
 
-| Control | Estado | Medidas |
+| Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Móvil | **98** | **100** | **100** | **100**\* | 1,0 s | 0 | 170 ms |
+| Escritorio | **100** | **100** | **100** | **100**\* | 0,3 s | 0 | 0 ms |
+
+\* Con `SITE_INDEXABLE=true`. En modo demo (el modo por defecto), Lighthouse muestra 66 en SEO **de forma intencionada** por el `noindex` ([ver por qué](#protección-del-seo-de-la-web-oficial)).
+
+Además se hicieron estas comprobaciones automáticas con Chrome:
+- Ninguna violación de CSP ni error en la consola.
+- Un único `<h1>` y ningún salto en la jerarquía de títulos.
+- Ningún enlace ni botón sin nombre accesible.
+- El formulario resiste intentos de inyección de cabeceras en el `mailto` y el honeypot detecta a los bots.
+
+## Seguridad web (OWASP)
+
+| Control | Estado | Implementación |
 |---|:-:|---|
-| **Content-Security-Policy** | 🔧 | `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` y `upgrade-insecure-requests`. No se carga ningún recurso de terceros. |
-| **HSTS** | 🔧 | `Strict-Transport-Security: max-age=63072000; includeSubDomains` |
-| **X-Content-Type-Options** | 🔧 | `nosniff` |
-| **X-Frame-Options** | 🔧 | `DENY` (protege del clickjacking junto con `frame-ancestors`) |
-| **Referrer-Policy** | 🔧 | `strict-origin-when-cross-origin` |
-| **Permissions-Policy** | 🔧 | Cámara, micrófono, geolocalización, pagos, USB y Topics desactivados |
-| **Cross-Origin-Opener-Policy** | 🔧 | `same-origin` |
-| **Huella del servidor** | 🔧 | `poweredByHeader: false` (se elimina la cabecera `X-Powered-By`) |
-| **XSS / renderizado** | ✅ | Todo se renderiza a través de React, que escapa el texto. El único `dangerouslySetInnerHTML` es el JSON-LD: usa datos estáticos y escapa `<` como `\u003c`, siguiendo la recomendación de Next.js. |
-| **Inyección en URLs** | ✅ | Los `tel:`, `mailto:`, `wa.me` y Google Maps son constantes. Los datos del formulario pasan por `encodeURIComponent`, así que no se pueden añadir `cc` ni `bcc` al `mailto`. |
-| **Secretos y variables de entorno** | ✅ | No hay claves ni tokens en el código. No se usa ninguna variable `NEXT_PUBLIC_`. `SITE_URL` y `SITE_INDEXABLE` solo se leen en el servidor y en el build. Los archivos `.env*` están en `.gitignore`. |
-| **Dependencias** | ✅ | `npm audit`: 0 vulnerabilidades. Solo hay 3 dependencias de ejecución (`next`, `react`, `react-dom`) más `lucide-react`. Se han borrado los recursos sin uso de la plantilla. |
-| **Formulario: validación** | 🔧 | Validador compartido en [`src/lib/contact-validation.ts`](src/lib/contact-validation.ts): longitudes máximas, formato de email y teléfono, lista blanca en "¿Qué necesitas?" y consentimiento obligatorio. Los campos de una línea pierden los saltos de línea y los caracteres de control, lo que evita inyectar cabeceras de email. Los errores son accesibles (`aria-invalid`, `aria-describedby` y el foco pasa al primer campo con error). |
-| **Formulario: abuso** | 🔧 | Honeypot invisible y tiempo mínimo de relleno (2,5 s). Si salta alguno de los dos, se simula el éxito sin enviar nada, para no dar pistas al bot. |
-| **Enlaces externos** | ✅ | Todos los enlaces con `target="_blank"` llevan `rel="noopener noreferrer"` (comprobado de forma automática). |
-| **Privacidad** | ✅ | Sin cookies, sin analítica y sin peticiones a terceros (la fuente está autoalojada). No necesita banner de cookies. |
-| **CSP estricta (nonce o hash)** | ⏳ | Ver la nota siguiente. |
-| **Backend del formulario** | ⏳ | Ver "Pendiente para producción". |
+| Content-Security-Policy | ✅ | `default-src 'self'`, `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` y `upgrade-insecure-requests`. Sin recursos de terceros. |
+| HSTS | ✅ | `max-age=63072000; includeSubDomains` |
+| Clickjacking | ✅ | `X-Frame-Options: DENY` junto con `frame-ancestors 'none'` |
+| Detección del tipo de contenido (MIME sniffing) | ✅ | `X-Content-Type-Options: nosniff` |
+| Referrer y permisos | ✅ | `Referrer-Policy: strict-origin-when-cross-origin`. `Permissions-Policy` desactiva cámara, micrófono, geolocalización, pagos, USB y Topics. |
+| Aislamiento entre ventanas | ✅ | `Cross-Origin-Opener-Policy: same-origin`. Todos los enlaces `target="_blank"` llevan `rel="noopener noreferrer"`. |
+| Huella del servidor | ✅ | `poweredByHeader: false` |
+| XSS | ✅ | React escapa todo el texto renderizado. El único `dangerouslySetInnerHTML` es el JSON-LD, con datos estáticos y `<` escapado como `\u003c`. |
+| Validación de entradas | ✅ | [`contact-validation.ts`](src/lib/contact-validation.ts): longitudes máximas, formato de email y teléfono, lista blanca de opciones y eliminación de caracteres de control para evitar la inyección de cabeceras de email. Es una función pura, reutilizable en el servidor. |
+| Abuso del formulario | ✅ | Honeypot y tiempo mínimo de relleno. Si un bot cae en la trampa, se le muestra un éxito falso para no darle pistas. |
+| Secretos | ✅ | No hay credenciales en el código ni variables `NEXT_PUBLIC_`. Los archivos `.env*` están excluidos de Git. |
+| Dependencias | ✅ | `npm audit`: 0 vulnerabilidades. Mínimas dependencias de ejecución: `next`, `react`, `react-dom` y `lucide-react`. |
+| Privacidad | ✅ | Sin cookies, analítica ni peticiones a terceros, por lo que no necesita banner de cookies. |
+| CSP con nonce | ⏳ | Ver la nota siguiente. |
+| Backend del formulario | ⏳ | Ver la [hoja de ruta](#hoja-de-ruta). |
 
-**Sobre `'unsafe-inline'` en la CSP.** Next.js incrusta pequeños scripts en el HTML para hidratar la página. Para quitar `'unsafe-inline'` haría falta un nonce por petición, lo que obliga a renderizar en cada visita y renuncia al HTML estático y a la caché de la CDN. En una landing sin contenido de usuarios ni scripts de terceros, el riesgo es bajo y la guía oficial de Next.js recomienda esta configuración. Si en el futuro se añade analítica, contenido editable o un CMS, el siguiente paso sería una CSP con nonce mediante `proxy.ts`.
+<details>
+<summary><strong>¿Por qué la CSP incluye <code>'unsafe-inline'</code> en <code>script-src</code>?</strong></summary>
+<br>
 
-### Pendiente para producción
+Next.js incrusta pequeños scripts en el HTML para hidratar la página. Para eliminar `'unsafe-inline'` haría falta un **nonce por petición**, lo que obliga a renderizar la página en cada visita y renunciar al HTML estático y a la caché de la CDN.
 
-1. **Backend del formulario:** una Server Action que vuelva a ejecutar `sanitizeContact` y `validateContact` en el servidor, con estas protecciones:
-   - Rate limiting por IP (por ejemplo, Upstash Ratelimit o Vercel KV).
-   - Cloudflare Turnstile como CAPTCHA invisible.
-   - Envío con Resend usando una clave guardada solo en el servidor.
+En una landing sin contenido de usuarios ni scripts de terceros, el riesgo es bajo. Esta es la configuración que recomienda la [guía oficial de Next.js](https://nextjs.org/docs/app/guides/content-security-policy#without-nonces). Si se añaden analítica, un CMS o contenido editable, el siguiente paso sería una CSP con nonce mediante `proxy.ts`.
 
-   Hoy el formulario abre el cliente de correo del usuario y los datos no salen de su navegador.
-2. **HSTS `preload`:** añadirlo solo cuando el sitio tenga su propio dominio.
-3. **Dependabot y `npm audit` en CI:** para vigilar las dependencias de forma continua.
+</details>
 
----
+## SEO técnico y accesibilidad
 
-## Auditoría de SEO técnico, accesibilidad y rendimiento
-
-| Área | Estado | Detalle |
-|---|:-:|---|
-| `title` y `description` | ✅ | Únicos, en español y con la intención de búsqueda local (Huesca, Zaragoza, Lleida) |
-| `lang="es"` | ✅ | En `<html>`, además de `og:locale` = `es_ES` |
-| Canonical | 🔧 | `alternates.canonical` apunta a sí mismo; la URL base sale de `metadataBase` |
-| Open Graph y Twitter | 🔧 | `summary_large_image`, con una imagen de 1200×630 generada en el build (`opengraph-image.tsx`) |
-| Favicon | 🔧 | `icon.svg` vectorial con el símbolo de la marca (sustituye al de Vercel) |
-| JSON-LD | 🔧 | `Organization` con dos `ProfessionalService` (Binéfar y Parque Tecnológico Walqa, Cuarte), `PostalAddress`, `ContactPoint`, `areaServed`, `foundingDate` y `sameAs` |
-| `robots.ts` y `sitemap.ts` | 🔧 | Generados por Next.js. El sitemap solo se anuncia cuando el sitio es indexable. |
-| Encabezados | ✅ | Un único `<h1>` y orden H1 → H2 → H3 sin saltos (comprobado de forma automática) |
-| Landmarks | ✅ | `header`, `nav` (con `aria-label`), `main`, `section` y `footer`, más un enlace "Saltar al contenido" |
-| Nombres accesibles | ✅ | Todos los enlaces y botones tienen nombre. Los que solo tienen icono llevan `aria-label` y los iconos decorativos, `aria-hidden`. |
-| Pestañas | 🔧 | Patrón WAI-ARIA completo: `tablist`, `tab` y `tabpanel`, con navegación por flechas, Inicio y Fin |
-| Menú móvil | 🔧 | `inert` cuando está cerrado (no se puede alcanzar con el tabulador) y se cierra con Escape |
-| Contraste | 🔧 | Se oscurecen los textos que no llegaban a WCAG AA. El turquesa oscuro #0d7561 se usa para el texto sobre blanco. |
-| Movimiento | ✅ | Se respeta `prefers-reduced-motion`. Sin JavaScript, el contenido animado se ve igualmente (`<noscript>`). |
-| Fuentes | ✅ | `next/font`, autoalojada y con `display: swap` y una fuente de reserva ajustada, así que CLS = 0 |
-| Imágenes | ✅ | La página no usa imágenes rasterizadas: el logo y los gráficos son SVG o CSS. Cuando se añadan logos o fotos reales, se usará `next/image` con `alt`. |
-| Scripts | ✅ | Sin scripts de terceros. Solo son componentes de cliente las partes interactivas (cabecera, pestañas, formulario y animación de aparición). |
+| Área | Implementación |
+|---|---|
+| Metadatos | `title` y `description` orientados a la búsqueda local (Huesca, Zaragoza, Lleida), `lang="es"`, canonical y `metadataBase` |
+| Redes sociales | Open Graph y Twitter Card `summary_large_image`, con una imagen de 1200×630 generada en el build (`opengraph-image.tsx`) |
+| Datos estructurados | JSON-LD con `Organization` y dos `ProfessionalService` (Binéfar y Parque Tecnológico Walqa), `PostalAddress`, `ContactPoint`, `areaServed` y `sameAs` |
+| Rastreo | `robots.ts` y `sitemap.ts` generados por Next.js |
+| Semántica | Un único `<h1>`, orden H1 → H2 → H3 y landmarks `header`, `nav`, `main`, `section` y `footer` |
+| Teclado | Enlace "Saltar al contenido", pestañas con flechas, Inicio y Fin (WAI-ARIA), menú móvil con `inert` y cierre con Escape, foco visible |
+| Lectores de pantalla | `aria-label` en los controles que solo tienen icono, iconos decorativos con `aria-hidden` y errores del formulario con `aria-invalid` y `aria-describedby` |
+| Contraste y movimiento | Contraste WCAG AA (turquesa oscuro `#0d7561` para el texto sobre blanco), soporte de `prefers-reduced-motion` y contenido visible sin JavaScript |
+| Rendimiento | Página 100 % estática. Fuente autoalojada con `next/font` (sin CLS). Sin imágenes rasterizadas ni scripts de terceros. Solo son componentes de cliente las partes interactivas. |
 
 ### Protección del SEO de la web oficial
 
-Este concepto **no debe competir** en Google con https://www.2sconsulting.es/. Por defecto (sin `SITE_INDEXABLE=true`) se aplican estas medidas:
+El concepto **no debe competir** en Google con https://www.2sconsulting.es/. Por defecto se aplican estas medidas:
 
-- `<meta name="robots" content="noindex, nofollow">` en el HTML.
-- La cabecera `X-Robots-Tag: noindex, nofollow` en todas las respuestas, incluida la imagen de Open Graph.
-- `robots.txt` **permite** el rastreo y no anuncia el sitemap.
+| Medida | Por qué |
+|---|---|
+| `<meta name="robots" content="noindex, nofollow">` | Excluye la página del índice |
+| Cabecera `X-Robots-Tag: noindex, nofollow` | Cubre todas las respuestas, incluida la imagen de Open Graph |
+| `robots.txt` **permite** el rastreo y no anuncia el sitemap | Si bloqueara la URL, Google no podría leer el `noindex` y podría indexarla a partir de enlaces externos |
 
-El rastreo se permite a propósito: si `robots.txt` bloqueara la URL, Google no podría leer el `noindex` y podría indexarla igualmente, sin contenido, a partir de enlaces externos.
+Para convertirla en la web oficial bastaría con definir `SITE_INDEXABLE=true` y `SITE_URL=https://www.2sconsulting.es`.
 
-Si algún día este diseño pasa a ser la web oficial, basta con definir `SITE_INDEXABLE=true` y `SITE_URL=https://www.2sconsulting.es` en Vercel.
-
----
-
-## Ejecutar en local
-
-Requisitos: Node.js 20.9 o superior.
-
-```bash
-npm install
-npm run dev        # http://localhost:3000
-npm run build      # build de producción
-npm run start      # sirve el build
-npm run lint       # ESLint
-```
-
-| Variable (opcional) | Uso | Por defecto |
-|---|---|---|
-| `SITE_URL` | URL pública para el canonical, Open Graph y el sitemap | En Vercel se toma de `VERCEL_PROJECT_PRODUCTION_URL`; en local, `http://localhost:3000` |
-| `SITE_INDEXABLE` | `true` para permitir la indexación | `false` |
-
-**Despliegue:** importa el repositorio en [vercel.com/new](https://vercel.com/new). No necesita configuración.
-
-## Estructura
+## Arquitectura
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx            # Metadatos, fuente, enlace "Saltar al contenido"
-│   ├── page.tsx              # Composición de la home
-│   ├── globals.css           # Paleta, animaciones y reduced motion
-│   ├── robots.ts · sitemap.ts · opengraph-image.tsx · icon.svg
-├── components/               # Una sección por componente + JsonLd
+│   ├── layout.tsx              # Metadatos, fuente y enlace "Saltar al contenido"
+│   ├── page.tsx                # Composición de la home
+│   ├── globals.css             # Tokens de marca (Tailwind v4 @theme) y animaciones
+│   ├── robots.ts · sitemap.ts  # Rastreo e indexación
+│   └── opengraph-image.tsx · icon.svg
+├── components/                 # Una sección por componente + JsonLd
 └── lib/
-    ├── content.ts            # Contenido real de 2S Consulting (una sola fuente de datos)
-    ├── contact-validation.ts # Saneado y validación del formulario (cliente y servidor)
-    └── site.ts               # URL del sitio y modo indexable
-next.config.ts                # Cabeceras de seguridad HTTP
+    ├── content.ts              # Única fuente de contenido (datos reales de 2S Consulting)
+    ├── contact-validation.ts   # Saneado y validación (cliente y servidor)
+    └── site.ts                 # URL pública y modo indexable
+next.config.ts                  # Cabeceras de seguridad HTTP
 ```
 
----
+**Principios del código:**
+- **Server Components por defecto.** Solo cuatro componentes se ejecutan en el navegador: cabecera, pestañas, formulario y animación de aparición.
+- **El contenido está separado de la presentación.** Todo el texto vive en `content.ts`, así que se puede conectar a un CMS sin tocar los componentes.
+- **Sin librerías innecesarias.** Las animaciones usan IntersectionObserver y CSS; no hay librerías de UI ni de animación.
+
+## Puesta en marcha
+
+Requisitos: **Node.js 20.9 o superior**.
+
+```bash
+npm install
+npm run dev      # Desarrollo en http://localhost:3000
+npm run build    # Build de producción
+npm run start    # Sirve el build
+npm run lint     # ESLint
+```
+
+| Variable | Descripción | Valor por defecto |
+|---|---|---|
+| `SITE_URL` | URL pública para el canonical, Open Graph y el sitemap | En Vercel, `VERCEL_PROJECT_PRODUCTION_URL`; en local, `http://localhost:3000` |
+| `SITE_INDEXABLE` | Permite la indexación en buscadores | `false` |
+
+**Despliegue:** importa el repositorio en [vercel.com/new](https://vercel.com/new). No necesita configuración adicional.
+
+## Hoja de ruta
+
+- [ ] **Backend del formulario:** una Server Action que vuelva a ejecutar `sanitizeContact` y `validateContact`, con rate limiting por IP, Cloudflare Turnstile y envío con Resend (clave guardada solo en el servidor). Hoy el formulario abre el cliente de correo y los datos no salen del navegador.
+- [ ] **Recursos oficiales:** logos de clientes y fotos del equipo con `next/image`.
+- [ ] **CSP con nonce** si se incorporan scripts de terceros o contenido editable.
+- [ ] **HSTS `preload`** cuando el sitio tenga su propio dominio.
+- [ ] **CI:** lint, type-check, `npm audit` y Lighthouse CI en cada pull request, más Dependabot.
 
 ## Autor
 
-**Luis Ares**: [www.luisaap.es](https://www.luisaap.es) · GitHub [@luisaap-dev](https://github.com/luisaap-dev)
+**Luis Ares**: desarrollo frontend, UI/UX y CRO
 
-_Concepto de rediseño no oficial creado como propuesta. Las marcas, los textos y los testimonios pertenecen a 2S Consulting._
+[www.luisaap.es](https://www.luisaap.es) · GitHub [@luisaap-dev](https://github.com/luisaap-dev)
+
+---
+
+<sub>Concepto de rediseño no oficial creado como propuesta. Las marcas, los textos y los testimonios pertenecen a 2S Consulting.</sub>
