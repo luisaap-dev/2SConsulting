@@ -7,7 +7,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100-2ed3ae?logo=lighthouse&logoColor=white)](#resultados)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-100-2ed3ae?logo=lighthouse&logoColor=white)](#resultados)
 [![npm audit](https://img.shields.io/badge/npm_audit-0_vulnerabilidades-2ed3ae)](#seguridad-web-owasp)
 [![Demo en Vercel](https://img.shields.io/badge/Demo-2--s--consulting.vercel.app-000000?logo=vercel&logoColor=white)](https://2-s-consulting.vercel.app/)
 
@@ -47,7 +47,7 @@
 ## Lo más destacado
 
 - **Diseño orientado a conversión.** Una propuesta de valor clara en la portada, un selector de camino que segmenta al visitante, prueba social con datos reales y un formulario de contacto más ágil.
-- **Lighthouse de 98 a 100 en todas las categorías**, con CLS 0 y LCP de 1,0 s en móvil.
+- **Lighthouse 100 en rendimiento, accesibilidad y buenas prácticas** medido en producción, con CLS 0 y LCP de 1,1 s en móvil.
 - **Seguridad cuidada desde el principio:** cabeceras HTTP completas (CSP, HSTS…), validación y saneado de datos, protección anti-bots y 0 vulnerabilidades en las dependencias.
 - **SEO técnico responsable:** metadatos completos y datos estructurados de schema.org, con `noindex` por defecto para proteger el posicionamiento de la web oficial.
 - **Accesibilidad WCAG AA:** jerarquía de títulos correcta, navegación por teclado, componentes con patrones WAI-ARIA y respeto de `prefers-reduced-motion`.
@@ -83,14 +83,14 @@ La propuesta parte de lo mucho que 2S Consulting ya hace bien: una identidad rec
 
 ## Resultados
 
-Medidos con Lighthouse sobre el build de producción.
+Medidos con Lighthouse sobre la [demo en producción](https://2-s-consulting.vercel.app/) (Vercel).
 
 | Dispositivo | Rendimiento | Accesibilidad | Buenas prácticas | SEO | LCP | CLS | TBT |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Móvil | **98** | **100** | **100** | **100**\* | 1,0 s | 0 | 170 ms |
+| Móvil | **100** | **100** | **100** | **100**\* | 1,1 s | 0 | 80 ms |
 | Escritorio | **100** | **100** | **100** | **100**\* | 0,3 s | 0 | 0 ms |
 
-\* Con `SITE_INDEXABLE=true`. En modo demo (el modo por defecto), Lighthouse muestra 66 en SEO **de forma intencionada** por el `noindex` ([ver por qué](#protección-del-seo-de-la-web-oficial)).
+\* SEO medido con `SITE_INDEXABLE=true`. En la demo, Lighthouse muestra 66 en SEO **de forma intencionada** por el `noindex` ([ver por qué](#protección-del-seo-de-la-web-oficial)).
 
 Además se hicieron estas comprobaciones automáticas con Chrome:
 - Ninguna violación de CSP ni error en la consola.
